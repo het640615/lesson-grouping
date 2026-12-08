@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎓 寒假赛课 · 随机分组 + 抽签</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f1f8 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .card {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -10px rgba(0, 20, 40, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+            padding: 2rem 2rem 2.2rem;
+            transition: all 0.2s ease;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0b2b4a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0;
+            margin-bottom: 0.4rem;
+            border-left: 8px solid #3b82f6;
+            padding-left: 1.2rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: #2c5270;
+            font-weight: 400;
+            margin-left: 1.2rem;
+            margin-bottom: 1.8rem;
+            padding-left: 8px;
+        }
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 800px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 1.8rem;
+            padding: 1.5rem 1.4rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+            backdrop-filter: blur(4px);
+        }
+        .section h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section h2 i {
+            font-style: normal;
+            font-size: 1.3rem;
+        }
+        textarea, input[type="number"] {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 1.2rem;
+            border: 1.5px solid #cbdbe9;
+            background: white;
+            font-size: 1rem;
+            transition: 0.2s;
+            outline: none;
+            font-family: inherit;
+            resize: vertical;
+        }
+        textarea:focus, input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        textarea {
+            min-height: 200px;
+            line-height: 1.7;
+        }
+        .label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e3a5f;
+            margin-bottom: 0.4rem;
+            margin-top: 0.8rem;
+        }
+        .label:first-of-type {
+            margin-top: 0;
+        }
+        .setting-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .setting-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #f8fafd;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            border: 1.5px solid #dbe7f3;
+        }
+        .setting-item label {
+            font-weight: 600;
+            color: #1e3a5f;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        .setting-item input {
+            width: 70px;
+            padding: 0.5rem 0.6rem;
+            border-radius: 1rem;
+            border: 1.5px solid #cbdbe9;
+            text-align: center;
+            font-weight: 600;
+            color: #2563eb;
+            font-size: 1rem;
+        }
+        button {
+            background: #3b82f6;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 2rem;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 6px 14px -4px rgba(59, 130, 246, 0.4);
