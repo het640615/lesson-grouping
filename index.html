@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎓 寒假赛课 · 随机分组 + 抽签</title>
+    <title>🎓 寒假赛课 · 随机分组</title>
     <style>
         * {
             box-sizing: border-box;
@@ -19,7 +19,7 @@
             padding: 1.5rem;
         }
         .card {
-            max-width: 1400px;
+            max-width: 1300px;
             width: 100%;
             background: rgba(255, 255, 255, 0.8);
             backdrop-filter: blur(10px);
@@ -106,8 +106,9 @@
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
         }
         textarea {
-            min-height: 200px;
-            line-height: 1.7;
+            min-height: 180px;
+            line-height: 1.6;
+            font-family: 'Consolas', 'Monaco', monospace;
         }
         .label {
             display: block;
@@ -166,3 +167,542 @@
             justify-content: center;
             gap: 0.5rem;
             box-shadow: 0 6px 14px -4px rgba(59, 130, 246, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        button:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+            box-shadow: 0 10px 18px -6px rgba(37, 99, 235, 0.5);
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .result-area {
+            margin-top: 2rem;
+            background: #ffffffcc;
+            border-radius: 2rem;
+            padding: 1.8rem 1.8rem 1.2rem;
+            box-shadow: 0 0 0 1px #ffffff inset, 0 8px 20px -8px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(8px);
+        }
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .result-header h2 {
+            margin: 0;
+            font-size: 1.4rem;
+            color: #0b2b4a;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .group-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: flex-start;
+        }
+        .group-card {
+            background: #f8fafd;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem 1.2rem;
+            min-width: 200px;
+            flex: 1 0 200px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02), 0 0 0 1.5px #dbe7f3;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .group-card:hover {
+            box-shadow: 0 12px 20px -12px rgba(0, 50, 100, 0.2), 0 0 0 2px #b8d4f0;
+        }
+        .group-title {
+            font-weight: 700;
+            color: #2563eb;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px dashed #bfd9fc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .group-title span {
+            background: #dbeafe;
+            border-radius: 2rem;
+            padding: 0.15rem 0.7rem;
+            font-size: 0.8rem;
+            color: #1e3a5f;
+        }
+        .room-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 2rem;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-right: 0.4rem;
+            border: 1px solid #bae6fd;
+        }
+        .member-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            flex-grow: 1; /* 让抽签按钮推到最下面 */
+        }
+        .member-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.95rem;
+            color: #1e2f42;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2ebf5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .member-name {
+            font-weight: 500;
+        }
+        .member-tag {
+            font-size: 0.75rem;
+            color: #0369a1;
+            background: #e0f2fe;
+            padding: 0.15rem 0.5rem;
+            border-radius: 1rem;
+            font-weight: 600;
+        }
+        .draw-btn {
+            margin-top: 1rem;
+            background: #10b981;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.4);
+            width: 100%;
+        }
+        .draw-btn:hover {
+            background: #059669;
+            box-shadow: 0 8px 14px -4px rgba(5, 150, 105, 0.5);
+        }
+        .draw-result {
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: #ecfdf5;
+            border: 1.5px dashed #10b981;
+            border-radius: 1rem;
+            text-align: center;
+            font-weight: 700;
+            color: #047857;
+            font-size: 1.1rem;
+            display: none;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .empty-message {
+            color: #6a7f96;
+            font-style: italic;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        .error-msg {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 0.8rem 1.2rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-left: 6px solid #dc2626;
+        }
+        .success-msg {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            border-left: 6px solid #22c55e;
+        }
+        .badge {
+            background: #e9f1f8;
+            border-radius: 2rem;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e3a5f;
+        }
+        .subtle {
+            color: #5b6f85;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>🎓 寒假赛课 · 随机分组</h1>
+    <div class="subtitle">按教室分配 · 一键生成赛课小组</div>
+
+    <div class="main-grid">
+        <!-- 左侧：教师名单 -->
+        <div class="section">
+            <h2><i>📋</i> 参赛教师名单</h2>
+            <label class="label">人名列表 (格式: 姓名,年级科目)</label>
+            <textarea id="namesInput" placeholder="每行一个名字">李如楠,初一M
+宁翔宇,初一M
+彭子尧,初一M
+孟洋安,初一M
+游丛瑞,初一M
+虎恩彤,初一M
+武浩恺,初一M
+沈越琦,初一M
+张文杰,初一P
+黄兴轮,初一P
+孟禹璇,初一P
+王晓翠,初二M
+苏焕鸿,初二M
+王洪江,初二M
+孙培耀,初二M
+邓茜,初三M
+王嫣宇,初二P
+蔡明靖,初二P
+彭航锋,初二P
+王泽璐,初三M
+陈俊雨,初三M
+陈霞,初三M
+程家军,初三P
+陈瀚杨,初三P
+彭恩阳,初三P
+赵艳阳,初三P
+燕泰祥,初三Ch</textarea>
+        </div>
+
+        <!-- 右侧：分组设置 -->
+        <div class="section">
+            <h2><i>⚙️</i> 赛课分组设置</h2>
+            <div class="setting-row">
+                <div class="setting-item">
+                    <label>🗂️ 分几组</label>
+                    <input type="number" id="groupCountInput" min="1" value="3">
+                </div>
+                <div class="setting-item">
+                    <label>👥 每组几人</label>
+                    <input type="number" id="groupSizeInput" min="1" value="9">
+                </div>
+            </div>
+            <div class="subtle" style="margin-top: 1rem; padding: 0.6rem 1rem; background: #f0f7ff; border-radius: 1rem;">
+                💡 提示：若总人数与“分几组 × 每组几人”不匹配，系统会自动调整。
+            </div>
+        </div>
+    </div>
+
+    <!-- 按钮区域 -->
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 0.5rem;">
+        <button id="generateBtn">🎲 生成赛课分组</button>
+    </div>
+
+    <!-- 结果展示区 -->
+    <div class="result-area" id="resultArea">
+        <div class="result-header">
+            <h2><i>📊</i> 赛课分组结果</h2>
+            <div class="badge" id="statsBadge">等待分组</div>
+        </div>
+        <div id="resultContainer" class="group-container">
+            <div class="empty-message">点击「生成赛课分组」查看结果</div>
+        </div>
+        <div id="messageBox"></div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== 隐藏规则（不在界面显示） ==========
+        const MUST_DIFFERENT = ['王泽璐', '彭子尧', '虎恩彤'];
+        const FIXED_ROOM = { '王泽璐': '306' };
+        const ROOM_ORDER = ['301', '303', '306'];
+        // =============================================
+
+        const namesInput = document.getElementById('namesInput');
+        const groupCountInput = document.getElementById('groupCountInput');
+        const groupSizeInput = document.getElementById('groupSizeInput');
+        const generateBtn = document.getElementById('generateBtn');
+        const resultContainer = document.getElementById('resultContainer');
+        const messageBox = document.getElementById('messageBox');
+        const statsBadge = document.getElementById('statsBadge');
+
+        function showMessage(msg, isError = true) {
+            messageBox.innerHTML = `<div class="${isError ? 'error-msg' : 'success-msg'}">${escapeHtml(msg)}</div>`;
+        }
+
+        function clearMessage() {
+            messageBox.innerHTML = '';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 解析带有年级科目的名单
+        function parseNamesWithTags(raw) {
+            const byNewline = raw.split(/\n/);
+            let all = [];
+            for (let line of byNewline) {
+                line = line.trim();
+                if (!line) continue;
+                // 支持逗号或中文逗号分隔 姓名和标签
+                const parts = line.split(/[,，]/).map(s => s.trim());
+                const name = parts[0];
+                const tag = parts.length > 1 ? parts[1] : '';
+                if (name) {
+                    all.push({ name, tag });
+                }
+            }
+            return all;
+        }
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function getGroupCount() {
+            let v = parseInt(groupCountInput.value, 10);
+            if (isNaN(v) || v < 1) v = 1;
+            return v;
+        }
+
+        function getGroupSize() {
+            let v = parseInt(groupSizeInput.value, 10);
+            if (isNaN(v) || v < 1) v = 1;
+            return v;
+        }
+
+        function generateGroups() {
+            clearMessage();
+
+            let allPeople = parseNamesWithTags(namesInput.value);
+            if (allPeople.length === 0) {
+                showMessage('教师名单不能为空', true);
+                resultContainer.innerHTML = '<div class="empty-message">无人员数据</div>';
+                statsBadge.textContent = '等待分组';
+                return;
+            }
+
+            // 确保隐藏规则涉及的人员存在
+            const mustIncludeNames = new Set([...MUST_DIFFERENT, ...Object.keys(FIXED_ROOM)]);
+            for (let name of mustIncludeNames) {
+                if (!allPeople.some(p => p.name === name)) {
+                    // 如果名单里没加，自动补上，标签留空
+                    allPeople.push({ name: name, tag: '' });
+                }
+            }
+
+            // 去重
+            const uniqueMap = new Map();
+            for (let p of allPeople) {
+                if (!uniqueMap.has(p.name)) {
+                    uniqueMap.set(p.name, p);
+                }
+            }
+            allPeople = Array.from(uniqueMap.values());
+
+            let groupCount = getGroupCount();
+            let groupSize = getGroupSize();
+            const totalPeople = allPeople.length;
+
+            const minGroupsNeeded = Math.max(ROOM_ORDER.length, MUST_DIFFERENT.length);
+            if (groupCount < minGroupsNeeded) {
+                groupCount = minGroupsNeeded;
+                groupCountInput.value = groupCount;
+                showMessage(`组数已自动调整为 ${groupCount} 组`, false);
+            }
+
+            if (groupCount * groupSize < totalPeople) {
+                const neededGroupSize = Math.ceil(totalPeople / groupCount);
+                showMessage(`每组人数过少，已自动调整为 ${neededGroupSize} 人`, false);
+                groupSize = neededGroupSize;
+                groupSizeInput.value = groupSize;
+            }
+
+            if (groupCount > totalPeople) {
+                groupCount = totalPeople;
+                groupCountInput.value = groupCount;
+            }
+
+            const groupRooms = [];
+            for (let i = 0; i < groupCount; i++) {
+                groupRooms.push(ROOM_ORDER[i % ROOM_ORDER.length]);
+            }
+
+            let room306Index = groupRooms.indexOf('306');
+            if (room306Index === -1) {
+                room306Index = groupCount - 1;
+                groupRooms[room306Index] = '306';
+            }
+
+            let groups = [];
+            for (let i = 0; i < groupCount; i++) groups.push([]);
+
+            let remaining = allPeople.filter(p => !mustIncludeNames.has(p.name));
+            shuffleArray(remaining);
+
+            let placedFixed = new Set();
+            for (let person of Object.keys(FIXED_ROOM)) {
+                const room = FIXED_ROOM[person];
+                let targetIndex = groupRooms.indexOf(room);
+                if (targetIndex === -1) targetIndex = room306Index;
+                // 找到对应的人员对象
+                const personObj = allPeople.find(p => p.name === person) || { name: person, tag: '' };
+                groups[targetIndex].push(personObj);
+                placedFixed.add(person);
+            }
+
+            let diffPeople = MUST_DIFFERENT.filter(p => !placedFixed.has(p));
+            shuffleArray(diffPeople);
+
+            for (let person of diffPeople) {
+                let candidates = [];
+                for (let i = 0; i < groupCount; i++) {
+                    if (!groups[i].some(m => MUST_DIFFERENT.includes(m.name))) {
+                        candidates.push(i);
+                    }
+                }
+                if (candidates.length === 0) {
+                    candidates = Array.from({ length: groupCount }, (_, i) => i);
+                }
+                candidates.sort((a, b) => groups[a].length - groups[b].length);
+                const personObj = allPeople.find(p => p.name === person) || { name: person, tag: '' };
+                groups[candidates[0]].push(personObj);
+                placedFixed.add(person);
+            }
+
+            for (let i = 0; i < remaining.length; i++) {
+                let minSize = Infinity;
+                let minIndices = [];
+                for (let j = 0; j < groupCount; j++) {
+                    const sz = groups[j].length;
+                    if (sz < minSize) {
+                        minSize = sz;
+                        minIndices = [j];
+                    } else if (sz === minSize) {
+                        minIndices.push(j);
+                    }
+                }
+                const targetIndex = minIndices[Math.floor(Math.random() * minIndices.length)];
+                groups[targetIndex].push(remaining[i]);
+            }
+
+            // 组内随机打乱
+            groups.forEach(g => shuffleArray(g));
+
+            // 过滤空组
+            let filteredGroups = [];
+            let filteredRooms = [];
+            for (let i = 0; i < groupCount; i++) {
+                if (groups[i].length > 0) {
+                    filteredGroups.push(groups[i]);
+                    filteredRooms.push(groupRooms[i]);
+                }
+            }
+
+            renderGroups(filteredGroups, filteredRooms, totalPeople);
+        }
+
+        function renderGroups(groups, rooms, totalPeople) {
+            if (!groups || groups.length === 0) {
+                resultContainer.innerHTML = '<div class="empty-message">没有生成分组</div>';
+                statsBadge.textContent = '无分组';
+                return;
+            }
+            let html = '';
+            groups.forEach((members, idx) => {
+                const room = rooms[idx] || '';
+                const memberCount = members.length;
+                
+                // 为该组生成唯一ID，用于抽签定位
+                const groupId = `group-${idx}`;
+
+                html += `<div class="group-card" id="${groupId}" data-members='${escapeHtml(JSON.stringify(members))}'>
+                    <div class="group-title">
+                        <span class="room-label">🏫 ${room}</span>
+                        第 ${idx + 1} 组
+                        <span>${memberCount} 人</span>
+                    </div>
+                    <div class="member-list">`;
+                
+                members.forEach(p => {
+                    const tagHtml = p.tag ? `<span class="member-tag">${escapeHtml(p.tag)}</span>` : '';
+                    html += `<div class="member-item">
+                        <span class="member-name">${escapeHtml(p.name)}</span>
+                        ${tagHtml}
+                    </div>`;
+                });
+                
+                html += `</div>
+                    <button class="draw-btn" onclick="drawRandom('${groupId}')">🎯 随机抽签</button>
+                    <div class="draw-result" id="result-${groupId}"></div>
+                </div>`;
+            });
+            resultContainer.innerHTML = html;
+
+            const sizes = groups.map(g => g.length);
+            const minSize = Math.min(...sizes);
+            const maxSize = Math.max(...sizes);
+            statsBadge.textContent = `共 ${groups.length} 组 · ${totalPeople} 人 · 每组 ${minSize}~${maxSize} 人`;
+        }
+
+        // 全局抽签函数
+        window.drawRandom = function(groupId) {
+            const groupCard = document.getElementById(groupId);
+            if (!groupCard) return;
+
+            // 解析绑定的成员数据
+            const membersData = groupCard.getAttribute('data-members');
+            if (!membersData) return;
+
+            try {
+                const members = JSON.parse(membersData);
+                if (!members || members.length === 0) return;
+
+                // 随机选一个人
+                const randomIndex = Math.floor(Math.random() * members.length);
+                const selected = members[randomIndex];
+                
+                // 显示结果
+                const resultDiv = document.getElementById(`result-${groupId}`);
+                if (resultDiv) {
+                    resultDiv.style.display = 'block';
+                    resultDiv.innerHTML = `🎉 抽中: ${escapeHtml(selected.name)} ${selected.tag ? `(${escapeHtml(selected.tag)})` : ''}`;
+                }
+            } catch (e) {
+                console.error("抽签解析失败", e);
+            }
+        };
+
+        function init() {
+            generateBtn.addEventListener('click', generateGroups);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
